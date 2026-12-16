@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lo-Fi Tape</title>
+  <link rel="icon" href="./assets/vinyl-icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- Main Application Wrapper -->
+  <div class="page-wrap">
+    <!-- Semantic Header & Navigation (Modul 4 & 11) -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/vinyl-icon.svg" alt="Lo-Fi Tape vinyl logo" class="brand-logo" width="18" height="18" />
+        <h1>Lo-Fi Tape</h1>
+      </div>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#converter" class="nav-link">Converter</a>
+        <a href="#specs" class="nav-link">Notes</a>
+        <button id="shareBtn" class="ghost-btn" type="button" title="Copy current settings link">
+          Copy link
+        </button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <!-- Primary Converter Section -->
+      <section id="converter" class="deck" aria-label="Lo-Fi audio converter">
+        <!-- Dropzone (shown when no audio is loaded) -->
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload audio file">
+          <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" hidden />
+          <p class="drop-title">Drop an MP3 here, or <span class="underline">browse</span></p>
+          <p class="drop-sub">
+            <button id="demoBtn" class="text-link" type="button">Try a sample track</button>
+          </p>
+        </div>
+
+        <!-- Loaded Track + HTML5 Canvas Visualizer (Modul 13) -->
+        <div id="playerArea" class="player-area hidden">
+          <div class="track-row">
+            <div class="track-meta">
+              <span id="vinylDisc" class="vinyl-disc" aria-hidden="true"></span>
+              <span id="trackName" class="track-name">track.mp3</span>
+            </div>
+            <button id="changeFileBtn" class="ghost-btn" type="button">Change</button>
+          </div>
+
+          <canvas id="visualizer" class="visualizer" aria-hidden="true"></canvas>
+
+          <div class="transport">
+            <button id="playBtn" class="play-btn" type="button" aria-label="Play" title="Play / Pause (Space)">
+              <svg id="iconPlay" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                <path d="M4 2.5v11l9.5-5.5L4 2.5z" />
+              </svg>
+              <svg id="iconPause" class="hidden" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                <rect x="3.5" y="2.5" width="3" height="11" rx="0.6" />
+                <rect x="9.5" y="2.5" width="3" height="11" rx="0.6" />
+              </svg>
+            </button>
+
+            <div class="seek-wrap">
+              <input id="seekBar" class="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Seek position" />
+              <div class="time-row">
+                <span id="currentTime">0:00</span>
+                <span id="totalTime">0:00</span>
+              </div>
+            </div>
+
+            <div class="ab-toggle" role="group" aria-label="Compare original and lo-fi" title="Shortcut: hold B for Original">
+              <button id="modeLofi" class="seg-btn active" type="button">Lo-Fi</button>
+              <button id="modeOrig" class="seg-btn" type="button">Original</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Vibe Presets -->
+        <div id="presetList" class="presets" role="group" aria-label="Presets"></div>
+
+        <!-- Audio Parameter Controls -->
+        <div class="controls">
+          <div class="control">
+            <div class="control-head">
+              <div class="control-label-group">
+                <span>Speed</span>
+                <button id="snapKeyBtn" class="pill-toggle active" type="button" title="Snap speed to exact semitones (A440)">
+                  Snap key
+                </button>
+              </div>
+              <output id="speedVal" class="val">0.84× · -3 st</output>
+            </div>
+            <input id="speedSlider" type="range" min="0.70" max="1.00" step="0.005" value="0.8409" aria-label="Speed" />
+          </div>
+
+          <label class="control">
+            <div class="control-head">
+              <span>Warmth</span>
+              <output id="cutoffVal" class="val">1.9 kHz</output>
+            </div>
+            <input id="cutoffSlider" type="range" min="600" max="8000" step="50" value="1850" />
+          </label>
+
+          <label class="control" title="Double-click slider to reset to 0 dB">
+            <div class="control-head">
+              <span>Bass</span>
+              <output id="bassVal" class="val">-1.0 dB</output>
+            </div>
+            <input id="bassSlider" type="range" min="-6" max="6" step="0.5" value="-1" />
+          </label>
+
+          <label class="control">
+            <div class="control-head">
+              <span>Reverb</span>
+              <output id="reverbVal" class="val">38%</output>
+            </div>
+            <input id="reverbSlider" type="range" min="0" max="0.85" step="0.01" value="0.32" />
+          </label>
+
+          <div class="control">
+            <div class="control-head">
+              <div class="control-label-group">
+                <span>Drive</span>
+                <button id="pumpBtn" class="pill-toggle active" type="button" title="SP-303 rhythmic bus pump">
+                  Pump
+                </button>
+              </div>
+              <output id="driveVal" class="val">20%</output>
+            </div>
+            <input id="driveSlider" type="range" min="0" max="1" step="0.01" value="0.20" aria-label="Tape drive" />
+          </div>
+
+          <label class="control">
+            <div class="control-head">
+              <span>Wobble</span>
+              <output id="wobbleVal" class="val">25%</output>
+            </div>
+            <input id="wobbleSlider" type="range" min="0" max="1" step="0.01" value="0.25" />
+          </label>
+
+          <div class="control">
+            <div class="control-head">
+              <div class="control-label-group">
+                <span>Texture</span>
+                <div class="mini-seg" role="group" aria-label="Texture type">
+                  <button id="ambVinyl" class="mini-btn active" type="button">Vinyl</button>
+                  <button id="ambRain" class="mini-btn" type="button">Rain</button>
+                </div>
+              </div>
+              <output id="ambientVal" class="val">28%</output>
+            </div>
+            <input id="ambientSlider" type="range" min="0" max="0.50" step="0.01" value="0.14" aria-label="Texture level" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Export Action Bar -->
+        <div class="export-row">
+          <div class="format-seg" role="group" aria-label="Export format">
+            <button id="fmtMp3" class="seg-btn active" type="button">MP3</button>
+            <button id="fmtWav" class="seg-btn" type="button">WAV</button>
+          </div>
+
+          <button id="exportBtn" class="primary-btn" type="button" disabled>
+            Download
+          </button>
+        </div>
+      </section>
+
+      <p id="statusNote" class="status-note" aria-live="polite"></p>
+
+      <!-- Minimal Below-the-Fold Studio Notes & Reference (Covers Modul 2, 3, 5, 6, 10, 11, 12, 14) -->
+      <section id="specs" class="notes-section" aria-label="Studio notes and specifications">
+        <!-- Article: About, Formatting, Quotations & Image (Modul 2, 3, 5, 6) -->
+        <article class="notes-card">
+          <h2>Studio Notes</h2>
+          <p class="notes-copy">
+            <strong>Lo-Fi Tape</strong> shapes digital tracks with <em>analog-inspired</em> tape warmth,
+            <mark class="subtle-mark">12-TET pitch lock</mark> (2<sup>-n/12</sup>), and subtle
+            <i>vinyl</i> room texture tuned around concert pitch f<sub>0</sub> = 440 Hz.
+          </p>
+
+          <blockquote class="studio-quote" cite="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API">
+            <q>Analog warmth comes from gentle musical imperfection, not harsh digital noise.</q>
+          </blockquote>
+
+          <!-- 3-Column CSS Grid Summary (Modul 3 abbr & Modul 5 Grid) -->
+          <div class="spec-grid">
+            <div class="spec-item">
+              <h3><abbr title="Digital Signal Processing">DSP</abbr> Engine</h3>
+              <p>Client-side Web Audio graph</p>
+            </div>
+            <div class="spec-item">
+              <h3><abbr title="Beats Per Minute">BPM</abbr> Sync</h3>
+              <p>Onset tempo &amp; key snap</p>
+            </div>
+            <div class="spec-item">
+              <h3><abbr title="Impulse Response">IR</abbr> Space</h3>
+              <p>Stereo exponential decay</p>
+            </div>
+          </div>
+
+          <!-- Responsive Cassette Vector Image (Modul 6) -->
+          <figure class="cassette-figure">
+            <img
+              src="./assets/cassette-cover.svg"
+              alt="Type II high-bias analog cassette diagram"
+              class="cassette-img"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <!-- Table & IFrame Reference (Modul 10) -->
+        <article class="notes-card">
+          <h2>Preset Profiles</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Preset</th>
+                  <th>Pitch</th>
+                  <th>Warmth</th>
+                  <th>Character</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Midnight Study</td>
+                  <td>-3 st (0.84×)</td>
+                  <td>1.9 kHz</td>
+                  <td>Balanced vinyl + pump</td>
+                </tr>
+                <tr>
+                  <td>Rainy Cafe</td>
+                  <td>-3 st (0.84×)</td>
+                  <td>2.2 kHz</td>
+                  <td>Wide room + soft rain</td>
+                </tr>
+                <tr>
+                  <td>Next Room</td>
+                  <td>-2 st (0.89×)</td>
+                  <td>920 Hz</td>
+                  <td>Wall bass + deep hall</td>
+                </tr>
+                <tr>
+                  <td>Old Cassette</td>
+                  <td>-4 st (0.79×)</td>
+                  <td>1.6 kHz</td>
+                  <td>Narrow mono + tape drive</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">All presets render faster-than-realtime via OfflineAudioContext.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <h3 class="subhead">Tuning Reference</h3>
+          <iframe
+            class="ref-frame"
+            src="./reference-card.html"
+            title="12-TET Varispeed Calculator"
+            loading="lazy"
+          ></iframe>
+        </article>
+
+        <!-- Aside: HTML5 Media Preview & Custom Preset Form (Modul 11, 12, 14) -->
+        <aside id="feedback" class="notes-card">
+          <h2>Output Preview &amp; Custom Preset</h2>
+
+          <!-- Native HTML5 Audio Element (Modul 14) -->
+          <div class="media-box">
+            <span class="media-label">Rendered Bounce (<abbr title="MPEG-1 Audio Layer III">MP3</abbr> / WAV)</span>
+            <audio id="renderedAudio" class="native-audio" controls preload="metadata">
+              Your browser does not support the HTML5 audio element.
+            </audio>
+          </div>
+
+          <!-- HTML Form to Save Custom Preset (Modul 12) -->
+          <form id="customPresetForm" class="preset-form">
+            <div class="form-row">
+              <label class="field">
+                <span>Preset name</span>
+                <input id="presetNameInput" name="presetName" type="text" placeholder="e.g. Late Night Walk" maxlength="24" required />
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="presetCategory" name="category">
+                  <option value="Chillhop">Chillhop</option>
+                  <option value="Ambient">Ambient</option>
+                  <option value="Vintage Tape">Vintage Tape</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Mix notes</span>
+              <textarea id="presetNotes" name="notes" rows="2" placeholder="Short note about this setting..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="ghost-btn" type="reset">Clear</button>
+              <button class="primary-btn" type="submit">Save preset</button>
+            </div>
+          </form>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Semantic Footer & Address (Modul 3, 4, 11) -->
+    <footer class="site-footer">
+      <address class="footer-address">
+        <span>Built by <a href="mailto:ardiansyah@kalbis.ac.id" class="footer-link">Ardiansyah</a></span>
+        <span class="dot-sep" aria-hidden="true">&middot;</span>
+        <span class="catalog-code"><bdo dir="rtl">6202-EPAT</bdo></span>
+      </address>
+      <a href="#top" class="footer-link">Back to top &uarr;</a>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

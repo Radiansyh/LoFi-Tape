@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#141312"/>
+  <!-- Outer cassette shell -->
+  <rect x="90" y="42" width="460" height="276" rx="18" fill="#1d1b19" stroke="#36332e" stroke-width="2"/>
+  <!-- Top label area -->
+  <rect x="118" y="68" width="404" height="158" rx="10" fill="#23211e" stroke="#2f2c28" stroke-width="1.5"/>
+  <!-- Subtle terracotta stripe -->
+  <rect x="118" y="96" width="404" height="10" fill="#c8643a"/>
+  <text x="136" y="87" fill="#ece8e1" font-family="monospace" font-size="13" letter-spacing="1.5">TYPE II · HIGH BIAS 70µs</text>
+  <text x="454" y="87" fill="#8b867e" font-family="monospace" font-size="13">C-90</text>
+  <!-- Tape window -->
+  <rect x="174" y="124" width="292" height="78" rx="39" fill="#141312" stroke="#36332e" stroke-width="1.5"/>
+  <!-- Left reel -->
+  <circle cx="224" cy="163" r="34" fill="#25221f" opacity="0.9"/>
+  <circle cx="224" cy="163" r="21" fill="#141312" stroke="#8b867e" stroke-width="2"/>
+  <circle cx="224" cy="163" r="6" fill="#c8643a"/>
+  <!-- Right reel -->
+  <circle cx="416" cy="163" r="28" fill="#25221f" opacity="0.9"/>
+  <circle cx="416" cy="163" r="21" fill="#141312" stroke="#8b867e" stroke-width="2"/>
+  <circle cx="416" cy="163" r="6" fill="#c8643a"/>
+  <!-- Center window gauge -->
+  <rect x="276" y="145" width="88" height="36" rx="4" fill="#191816" stroke="#2b2926" stroke-width="1"/>
+  <line x1="290" y1="163" x2="350" y2="163" stroke="#3f3c37" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Bottom head trapezoid -->
+  <path d="M188 318 L208 262 L432 262 L452 318 Z" fill="#171614" stroke="#33302b" stroke-width="1.5"/>
+  <circle cx="248" cy="292" r="7" fill="#121110" stroke="#3f3c37" stroke-width="1.5"/>
+  <circle cx="392" cy="292" r="7" fill="#121110" stroke="#3f3c37" stroke-width="1.5"/>
+  <circle cx="114" cy="64" r="4" fill="#121110" stroke="#36332e" stroke-width="1"/>
+  <circle cx="526" cy="64" r="4" fill="#121110" stroke="#36332e" stroke-width="1"/>
+  <circle cx="114" cy="296" r="4" fill="#121110" stroke="#36332e" stroke-width="1"/>
+  <circle cx="526" cy="296" r="4" fill="#121110" stroke="#36332e" stroke-width="1"/>
+</svg>
